@@ -10,7 +10,6 @@ Earlier versions are described in the [GitHub releases](https://github.com/scacc
 
 ### Changed
 
-- Declares support for GNOME Shell 51. Checked against the GNOME 51 porting guide: the extension uses none of the removed or changed APIs (`disable()` stays synchronous, no `vertical` property, no `PopupMenu.open/close` animation argument). Not yet tested on a GNOME 51 session.
 - **Breaking (setup):** `setup-permissions.sh` now grants write access to a dedicated `surface-control` group instead of your primary group, so other local users who share that primary group no longer get access. Re-run the script and log out and back in once.
 - `setup-permissions.sh` installs a udev rule that re-applies the sysfs permissions when the Surface platform-profile driver binds or a battery appears, so the permission survives Surface drivers that load after early boot. The tmpfiles rule stays as an early-boot fallback. `--print udev` and `--print tmpfiles` show the generated files without changing anything.
 - The dGPU power state and runtime PM mode are re-read every time the menu opens, instead of showing the value from extension startup.
